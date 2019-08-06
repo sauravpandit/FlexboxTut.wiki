@@ -4,8 +4,8 @@ Flexbox is new CSS display model for markup. Initially we had block, block-inlin
 Browser Support for Flexbox?
 For any css or html element support we can refer [caniuse](https://caniuse.com/)
 Flexbox was introduced around 2009 and another specification came out around 2012. For supporting old browser we can try browser specific style
--webkit-box, moz-box, ms-flex
-The new feature use -flex
+`-webkit-box, moz-box, ms-flex`
+The new feature use `-flex`
 
 How do I use Flex?
 For using flexbox we have have a root container which should have style flex. If we only put flex as display for parent then all the child element will be aligned in a row and it will fill automatically from left
