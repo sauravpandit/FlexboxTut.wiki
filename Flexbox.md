@@ -19,3 +19,6 @@ flex-direction:row
 flex-direction:row-reverse
 flex-direction:column
 flex-direction:column-reverse
+
+**flexcontainer**: The parent element which will content one or more child
+**flexitem**: Child element inside flex
