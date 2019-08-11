@@ -126,7 +126,7 @@ Justify content works more like text alignment property. It help us to align con
 }  
 
 ## Align Items along cross axis 
-The cross axis is the axis opposite to the flex direction. If we choose row or row-reverse then cross axis will be the Y axis.
+The cross axis is the axis opposite to the flex direction. If we choose row or row-reverse then cross axis will be the Y axis. we use align-items
 
 **stretch** : This means item will spread all over the cross axis. this default value
 
@@ -247,3 +247,123 @@ What will happen if our items over grows the container size. By default they wil
     border: 2px black solid;
     flex-wrap: wrap-reverse;
 }
+
+**flex-flow** : It is combination of flex direction and flex wrap.
+
+## Justify content along cross axis
+Flexbox provide another style property for arranging content inside flexbox if content overflow the container and we use flex-wrap. When it wrap we need style to place our row/column .The style name is **align-content**. It share same value as **justify-content** and follow the same rule. The default value is stretch. If the value is stretch and flex-direction is row and flex-wrap is wrap with justify-content:flex-start;align-items: flex-start; the available height will divided and the newly created rows will be stretched along cross axis.
+
+`.container{`
+    `display: flex;`
+    `/* flex-direction: row; */`
+    `/* flex-direction: row-reverse; */`
+    `/* flex-direction: column; */`
+    `flex-direction: row;`
+    `width: 500px;`
+    `height: 500px;`
+    `justify-content:flex-start;`
+    `align-items: flex-start;`
+    `border: 2px black solid;`
+    `flex-wrap: wrap;`
+    `align-content: stretch;`
+`}`
+
+## Re-ordering Flex-items
+Inside flexbox the children element appear in order. The default is 0, no matter how many item you have they all will have order 0. The following code will change the order of second element and which make the element to appear at the end of the list. We can also specify negative value.  
+
+`.container > div:nth-child(2){`
+    `order: 2;`
+`}`
+
+In many cases it may appear that the alignment provided by justify-content is not enough, we may need to align individual item separately. We can achieve this by **align-self** style. Let us follow the example below. The container will distribute the item in two row and all item will have same height and they will star from row start but we are changing that default behavior by adding **align-self: stretch**, this will stretch only the second item till the height of second row.
+
+`.container{`
+    `display: flex;`
+    `/* flex-direction: row; */`
+    `/* flex-direction: row-reverse; */`
+    `/* flex-direction: column; */`
+    `flex-direction: row;`
+    `width: 500px;`
+    `height: 500px;`
+    `justify-content:flex-start;`
+    `align-items: flex-start;`
+    `border: 2px black solid;`
+    `flex-wrap: wrap;`
+    `align-content: stretch;`
+`}`
+
+`.container > div:nth-child(2){`
+    `order: 2;`
+    `align-self: stretch;`
+`}`
+
+## Flex Grow
+Let your children grow. Let us analyze the item width from the following code. Our main main container have 800px width and we have 4 items with 100px width each. This will occupy the half of our container from left to right, which means we will have 400px left in container.
+
+`.container{`
+    `display: flex;`
+    `/* flex-direction: row; */`
+    `/* flex-direction: row-reverse; */`
+    `/* flex-direction: column; */`
+    `flex-direction: row;`
+    `width: 800px;`
+    `/* height: 500px; */`
+    `justify-content:flex-start;`
+    `align-items: flex-start;`
+    `border: 2px black solid;`
+    `/* flex-wrap: wrap; */`
+    `/* align-content: stretch; */`
+`}`
+
+`.container > div {`
+    `width: 100px;`
+    `margin: 0px;`
+`}`
+
+Now what if we want to fill up the container with 4 items. If we change use justify-content content to distribute the width among item but that will not increase the container width itself. This is where flex grow come in. It will help us to distribute item by adjusting their width. **flex-grow** style will override the width provided initially to distribute the items. The default value for flex-grow is 0. We will keep the container style as it was, we will only change the value of **flex-grow: 1**. This will give equal width to every item. We can change the growth ration to desired value to provide our item required width 
+
+`.container > div {`
+    `width: 100px;`
+    `margin: 0px;`
+    `flex-grow: 1;`
+`}`
+
+Flex Shrink : The default property of flexbox is to shrink item if container width is less than total width of items. **flex-shrink** actually control that behavior. The default value is 1, which means every item will shrink equally to fit inside flexbox. Now the shrink ratio will not always match the value we have given. Before shrinking flexbox will consider the content inside the element and how much padding it has.
+
+`.container{`
+    `display: flex;`
+    `/* flex-direction: row; */`
+    `/* flex-direction: row-reverse; */`
+    `/* flex-direction: column; */`
+    `/* flex-direction: row; */`
+    `flex-flow: row;`
+    `width: 400px;`
+    `/* height: 500px; */`
+    `/* justify-content:flex-start; */`
+    `/* align-items: flex-start; */`
+    `border: 2px black solid;`
+    `/* flex-wrap: wrap; */`
+    `/* align-content: stretch; */`
+`}`
+
+`.container > div {`
+    `width: 200px;`
+    `margin: 0px;`
+    `/* flex-grow: 1; */`
+`}`
+
+`.container div:nth-child(2){`
+    `/* flex-grow: 3; */`
+    `flex-shrink: 2;`
+`}`
+
+Flex basis: **flex-basis** help us to set the width or height of item based on flex-direction. Instead of using direct width/height, it is flexbox way to inform that what should be default value. In the following example flex-basis will have higher priority than width because our direction is row 
+
+`.container > div {`
+    `width: 100px;`
+    `margin: 0px;`
+    `flex-basis: 150px;`
+    `/* flex-grow: 1; */`
+`}`
+
+flex-basis help flexbox to determine whether flexbox should grow or shrink.  
