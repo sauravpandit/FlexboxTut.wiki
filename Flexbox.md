@@ -368,3 +368,6 @@ Flex basis: **flex-basis** help us to set the width or height of item based on f
 `}`
 
 flex-basis help flexbox to determine whether flexbox should grow or shrink.  
+
+## Creating Responsive Galleries
+Flexbox Grids: Creating Responsive Galleries #1 (Minimal Code)
